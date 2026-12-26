@@ -148,20 +148,14 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `12` // CONNECTION NETWORK &amp; INSTAGRAM PROFILE
+## `12` // CONNECTION NETWORK
 
 <div align="center">
-
-<a href="https://akshayxt.github.io/Akshayxt/insta.html">
-  <img src="assets/animations/insta-profile.gif" width="90%" alt="raxx_xt Instagram Profile Animated Preview"/>
-</a>
-
-<br/><br/>
 
 [![GitHub](https://img.shields.io/badge/GITHUB-@akshayXT-050816?style=for-the-badge&logo=github&logoColor=00F5FF)](https://github.com/akshayxt)
 [![Portal](https://img.shields.io/badge/WEB_PORTAL-akshayxt.github.io-050816?style=for-the-badge&logo=googlechrome&logoColor=A855F7)](https://akshayxt.github.io/Akshayxt/)
 [![Telegram](https://img.shields.io/badge/TELEGRAM-@akshay__xt-050816?style=for-the-badge&logo=telegram&logoColor=00F5FF)](https://t.me/akshay_xt)
-[![Instagram Profile](https://img.shields.io/badge/INSTAGRAM_PROFILE-@raxx__xt-050816?style=for-the-badge&logo=instagram&logoColor=FF3366)](https://akshayxt.github.io/Akshayxt/insta.html)
+[![Instagram](https://img.shields.io/badge/INSTAGRAM-@raxx__xt-050816?style=for-the-badge&logo=instagram&logoColor=FF3366)](https://instagram.com/raxx_xt)
 [![Email](https://img.shields.io/badge/EMAIL-akshaygangwar@gmail.com-050816?style=for-the-badge&logo=gmail&logoColor=00FF9C)](mailto:akshaygangwar@gmail.com)
 
 </div>
