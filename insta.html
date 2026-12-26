@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050816" />
+  <title>raxx_xt (@raxx_xt) • Instagram Profile Replica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050816;
+      --card: #0B1020;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #00F5FF;
+      --violet: #A855F7;
+      --ig-grad: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF, #515BD4);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.16), transparent 65%), var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(5, 8, 22, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 935px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .topbar-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 15px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .topbar-actions { display: flex; gap: 10px; }
+    .btn {
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: rgba(255, 255, 255, 0.06);
+      color: var(--text); cursor: pointer; transition: 160ms ease;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-ig {
+      background: var(--ig-grad); border: none; color: #FFFFFF;
+    }
+    .btn-ig:hover { opacity: 0.92; color: #FFFFFF; }
+
+    .container { max-width: 935px; margin: 0 auto; padding: 36px 20px 0; }
+
+    /* Profile Header */
+    .profile-header {
+      display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+      align-items: center; padding-bottom: 36px; border-bottom: 1px solid var(--border);
+    }
+    .avatar-ring {
+      width: 168px; height: 168px; margin: 0 auto; border-radius: 50%;
+      padding: 4px; background: var(--ig-grad);
+      box-shadow: 0 0 32px rgba(221, 42, 123, 0.35);
+    }
+    .avatar-ring img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      border: 4px solid var(--bg);
+    }
+    .handle-row {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .handle { font-size: 22px; font-weight: 600; }
+    .stats-row {
+      display: flex; gap: 32px; margin-bottom: 18px; font-size: 15px;
+    }
+    .stats-row strong { font-weight: 700; color: #FFFFFF; }
+    .stats-row span { color: var(--muted); }
+    .display-name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    .bio {
+      font-size: 14px; line-height: 1.45; color: #E2E8F0; white-space: pre-line; margin-bottom: 12px;
+    }
+    .links-list {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .link-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px;
+      background: rgba(0, 245, 255, 0.08); border: 1px solid rgba(0, 245, 255, 0.25);
+      color: var(--cyan); font-family: 'JetBrains Mono', monospace;
+    }
+    .link-pill:hover { background: rgba(0, 245, 255, 0.16); }
+
+    /* Story Highlights */
+    .highlights {
+      display: flex; gap: 24px; overflow-x: auto; padding: 28px 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .highlight-item {
+      display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 78px;
+    }
+    .highlight-circle {
+      width: 72px; height: 72px; border-radius: 50%; padding: 3px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25); background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--cyan);
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .highlight-item:hover .highlight-circle { transform: translateY(-2px); border-color: var(--violet); }
+    .highlight-label { font-size: 12px; color: var(--text); text-align: center; }
+
+    /* Posts Grid */
+    .tabs {
+      display: flex; justify-content: center; gap: 40px; padding: 14px 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .tabs .active { color: var(--cyan); border-top: 2px solid var(--cyan); padding-top: 12px; margin-top: -14px; }
+
+    .posts-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+    }
+    .post-tile {
+      aspect-ratio: 1 / 1; background: var(--card); border: 1px solid var(--border);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 14px; transition: border-color 180ms ease;
+    }
+    .post-tile:hover { border-color: var(--cyan); }
+    .post-type {
+      position: absolute; top: 10px; right: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      padding: 3px 7px; border-radius: 4px;
+      background: rgba(5, 8, 22, 0.8); border: 1px solid var(--border); color: var(--cyan);
+    }
+    .post-caption { font-size: 12px; color: #E2E8F0; line-height: 1.35; }
+    .post-date { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    @media (max-width: 720px) {
+      .profile-header { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+      .handle-row, .stats-row, .links-list { justify-content: center; }
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-brand" href="index.html">
+        <span>◈ NEXUS // INSTAGRAM</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">Back to Portfolio</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/raxx_xt/" target="_blank" rel="noopener noreferrer">Open Live Instagram</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="profile-header">
+      <div class="avatar-ring">
+        <img src="me.jpg" alt="raxx_xt profile picture" />
+      </div>
+      <div>
+        <div class="handle-row">
+          <h1 class="handle">@raxx_xt</h1>
+          <a class="btn btn-ig" href="https://www.instagram.com/raxx_xt/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+          <a class="btn" href="https://www.threads.com/@raxx_xt" target="_blank" rel="noopener noreferrer">Threads</a>
+        </div>
+        <div class="stats-row">
+          <div><strong>22</strong> <span>posts</span></div>
+          <div><strong>1,076</strong> <span>followers</span></div>
+          <div><strong>74</strong> <span>following</span></div>
+        </div>
+        <div class="display-name">𝑨𝑘𝒔ℎ𝑎𝒚 𝐺𝑎𝒏𝒈𝒘𝒂𝒓 𒆜</div>
+        <div class="bio">Wake up to reality!
+Nothing ever goes as
+planned in this accursed world
+|
+|
+AUG26  ( -_•)︻デ═一  (fav weapon)</div>
+        <div class="links-list">
+          <a class="link-pill" href="https://t.me/akshaygangwar" target="_blank" rel="noopener noreferrer">Me on TG</a>
+          <a class="link-pill" href="https://t.me/teamxt_support" target="_blank" rel="noopener noreferrer">TG GROUP</a>
+          <a class="link-pill" href="https://akahaygangwar.lovable.app" target="_blank" rel="noopener noreferrer">Portfolio</a>
+          <a class="link-pill" href="https://github.com/AkshayXT" target="_blank" rel="noopener noreferrer">GitHub Code cave</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlights" aria-label="Story Highlights">
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/18091803377018623/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">;)</div>
+        <span class="highlight-label">;)</span>
+      </a>
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/18103180784061451/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">A.C</div>
+        <span class="highlight-label">A.Collection</span>
+      </a>
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/18089512115557991/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">26</div>
+        <span class="highlight-label">Aug 26 ; )</span>
+      </a>
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/18616130149056682/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">•_^</div>
+        <span class="highlight-label">•_^</span>
+      </a>
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/17922258324237723/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">:°}</div>
+        <span class="highlight-label">: °}</span>
+      </a>
+      <a class="highlight-item" href="https://www.instagram.com/stories/highlights/18105049531839262/" target="_blank" rel="noopener noreferrer">
+        <div class="highlight-circle">_`)</div>
+        <span class="highlight-label">_`)</span>
+      </a>
+    </section>
+
+    <div class="tabs">
+      <span class="active">POSTS &amp; REELS (22)</span>
+    </div>
+
+    <section class="posts-grid" aria-label="Instagram Posts">
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/Dg04uFEk7JP/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">34 likes · 4 comments</div>
+        <div class="post-date">Dec 11, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/DgxP2YgE7g6/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Portrait Post</div>
+        <div class="post-date">Dec 10, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/reel/DfmB4w0BMIn/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">REEL</span>
+        <div class="post-caption">Real-Time US Trending SEO Engine</div>
+        <div class="post-date">Code Reel</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/mukulgangwar.xt/reel/DfgZiE5ugbs/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">REEL</span>
+        <div class="post-caption">Happy Dipawali bhaiyon</div>
+        <div class="post-date">Collab Reel</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/Den5b_bB1eq/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Sunglasses &amp; Smile</div>
+        <div class="post-date">Oct 17, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/Dcp2oCHhpE8/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Post Archive</div>
+        <div class="post-date">Aug 29, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/reel/DcX8KMXREvX/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">REEL</span>
+        <div class="post-caption">SEO Growth Reel</div>
+        <div class="post-date">#raxx_xt</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/reel/DcT_Yu6BwLV/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">REEL</span>
+        <div class="post-caption">8th portfolio — Akshaygangwar.lovable.app</div>
+        <div class="post-date">Portfolio Reel</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/DcT5b3khmRx/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Post Archive</div>
+        <div class="post-date">Aug 21, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/reel/DcIPmkGBLO6/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">REEL</span>
+        <div class="post-caption">#raxx_xt</div>
+        <div class="post-date">Reel</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/Db68IPEE3Z8/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Post Archive</div>
+        <div class="post-date">Aug 11, 2026</div>
+      </a>
+      <a class="post-tile" href="https://www.instagram.com/raxx_xt/p/DbP7eAVslfR/" target="_blank" rel="noopener noreferrer">
+        <span class="post-type">POST</span>
+        <div class="post-caption">Post Archive</div>
+        <div class="post-date">Jul 26, 2026</div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>
