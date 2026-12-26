@@ -1,0 +1,10 @@
+<svg width="860" height="180" viewBox="0 0 860 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D Contribution Universe Pending First Workflow Run">
+  <rect width="860" height="180" rx="12" fill="#050816"/>
+  <rect x="0.5" y="0.5" width="859" height="179" rx="11.5" stroke="#00F5FF" stroke-opacity="0.28"/>
+  <text x="430" y="82" text-anchor="middle" fill="#00F5FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" letter-spacing="1.5">
+    3D CONTRIBUTION UNIVERSE // INITIALIZING
+  </text>
+  <text x="430" y="110" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    Run .github/workflows/contribution-3d.yml to render your live 3D contribution graph.
+  </text>
+</svg>

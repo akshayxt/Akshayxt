@@ -1,0 +1,39 @@
+name: NEXUS Profile Activity
+
+on:
+  schedule:
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-activity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate telemetry clock and activity SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_assets.py --mode activity
+
+      - name: Commit telemetry snapshot
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add assets/generated/telemetry-clock.svg
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit"
+          else
+            git commit -m "chore(telemetry): update real-time activity snapshot"
+            git push
+          fi

@@ -1,129 +1,889 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-          <meta charset="UTF-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-          <meta name="description" content="𝙏𝙚𝙖𝙢 𝙓𝙏 𝙒𝙚𝙗𝙎𝙄𝙏𝙀 | 𝙊𝙣𝙚 𝙤𝙛 𝙩𝙝𝙚 𝙛𝙞𝙧𝙨𝙩 𝙬𝙚𝙗 𝙙𝙚𝙫𝙚𝙡𝙤𝙥𝙢𝙚𝙣𝙩 𝙥𝙧𝙤𝙟𝙚𝙘𝙩𝙨 𝙗𝙮 𝘼𝙠𝙨𝙝𝙖𝙮 𝙂𝙖𝙣𝙜𝙬𝙖𝙧.">
-          <meta itemprop="name" content="𝐀𝐤𝐬𝐡𝐚𝐲 𝐆𝐚𝐧𝐠𝐰𝐚𝐫 Portfolio">
-          <meta itemprop="description" content="𝐀𝐤𝐬𝐡𝐚𝐲 𝐆𝐚𝐧𝐠𝐰𝐚𝐫 Portfolio | One of the first web development projects by TeamXT.">
-          <meta itemprop="image" content="https://raw.githubusercontent.com/akshayxt/Akshayxt/main/src/raxx.jpg">
-          <meta http-equiv="X-UA-Compatible" content="ie=edge">
-          <script src="https://kit.fontawesome.com/a81368914c.js"></script>
-          <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Poppins:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
-          <link rel="stylesheet" href="src/style.css">
-          <title> Iᴀᴍ Akshayxt (@raxx_xt)</title>
-          <link rel="icon" href="https://vectorified.com/images/attack-on-titan-icon-31.png" type="image/x-icon">
-          <meta content="Akshayxt Portfolio" property="og:site_name">
-          <meta property="og:type" content="teamxtop">
-          <meta content="https://akshayxt.github.io/" property="og:url">
-          <meta content="RAX (@raxx_xt)" property="og:title">
-          <meta content="" property="og:image">
-          <meta content="Akshay Gangwar Portfolio | One of the first web development projects by Akshayxt." property="og:description">
-     </head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090B" />
+  <title>Akshay Gangwar — Design Engineer &amp; Systems Architect</title>
+  <meta name="description" content="Akshay Gangwar (@akshayxt) — Interfaces that hold attention. Systems engineered to scale." />
 
-<body id="body" class="dark" oncontextmenu="return false">
-     <div class="loader" id="loader">
-          <h1 data-value="Akshay Gangwar" id="loader-text">Click Me🎆</h1>
-     </div>
-     <div id="particles-js"></div>
-     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-     <div class="wrapper">
-          <div class="toggle">
-               <input class="toggle-input" type="checkbox" />
-               <div class="toggle-bg"></div>
-               <div class="toggle-switch">
-                    <div class="toggle-switch-figure"></div>
-                    <div class="toggle-switch-figureAlt"></div>
-               </div>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: rgba(24, 24, 27, 0.55);
+      --surface-hover: rgba(39, 39, 42, 0.55);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --accent: #818CF8;
+      --accent-2: #C084FC;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient top aurora */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(99, 102, 241, 0.18), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 80% 10%, rgba(168, 85, 247, 0.10), transparent 65%);
+    }
+
+    /* Interactive cursor mesh canvas */
+    #mesh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+    }
+
+    /* Global subtle cursor spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.08) 0%, rgba(192, 132, 252, 0.03) 35%, transparent 70%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Floating Glass Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 0 24px;
+    }
+
+    .navbar {
+      max-width: 1072px;
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: rgba(12, 12, 15, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.8);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(129, 140, 248, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      will-change: transform;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary {
+      background: #FAFAFA;
+      color: #09090B;
+      border-color: #FAFAFA;
+      font-weight: 600;
+      box-shadow: 0 0 24px -6px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 32px -4px rgba(129, 140, 248, 0.55);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .pill-badge {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gradient-accent {
+      background: linear-gradient(120deg, #A5B4FC 0%, #C084FC 50%, #F472B6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 54ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Spotlight Glass Card */
+    .spotlight-card {
+      position: relative;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: border-color 220ms ease, transform 220ms ease;
+      transform-style: preserve-3d;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(129, 140, 248, 0.14),
+        transparent 45%
+      );
+      opacity: 0;
+      transition: opacity 250ms ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .identity-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .identity-card img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.6));
+    }
+
+    .identity-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      padding: 20px 0 40px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .metric-card {
+      padding: 18px 20px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* Bento Projects */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 196px;
+    }
+
+    .project-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+    }
+
+    .project-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .project-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-link {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 150ms ease;
+    }
+
+    .project-card:hover .project-link {
+      gap: 8px;
+    }
+
+    /* Radars */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .radar-card {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .radar-card h3 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .radar-card img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .bento-grid, .radar-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-links {
+        display: none;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="mesh-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+    <div class="nav-wrap">
+      <header class="navbar">
+        <a href="#" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>akshayxt</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#telemetry">Telemetry</a>
+          <a href="#contact">Connect</a>
+        </nav>
+        <a class="btn btn-primary magnetic" href="https://github.com/akshayxt" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </header>
+    </div>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="pill gs-reveal">
+              <span class="pill-badge">NEW</span>
+              <span>Crafted with Web-UI_UX_MAXX</span>
+            </div>
+            <h1 class="gs-reveal">
+              Interfaces that <span class="gradient-accent">hold attention.</span>
+            </h1>
+            <p class="hero-sub gs-reveal">
+              I'm <strong>Akshay Gangwar</strong> — design engineer and systems builder.
+              I craft fluid frontend experiences, GSAP motion systems, and high-concurrency Python automation.
+            </p>
+            <div class="hero-cta gs-reveal">
+              <a class="btn btn-primary magnetic" href="#work">
+                Explore Work
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn magnetic" href="https://github.com/akshayxt/Web-UI_UX_MAXX" target="_blank" rel="noopener noreferrer">
+                Web-UI_UX_MAXX
+              </a>
+              <a class="btn magnetic" href="https://t.me/akshay_xt" target="_blank" rel="noopener noreferrer">
+                Telegram
+              </a>
+            </div>
           </div>
-     </div>
 
-     <div class="modal">
-          <img src="https://instagram.fdel25-3.fna.fbcdn.net/v/t51.2885-15/414489054_754664793197497_4857192516093517736_n.webp?stp=dst-jpg_e35&efg=eyJ2ZW5jb2RlX3RhZyI6ImltYWdlX3VybGdlbi4xMDgweDEwODAuc2RyIn0&_nc_ht=instagram.fdel25-3.fna.fbcdn.net&_nc_cat=101&_nc_ohc=qrKmzx90GosAX83lhQI&edm=ACWDqb8BAAAA&ccb=7-5&ig_cache_key=MzI3MDQ1Nzg5Mjg3NDIyNTI3OA%3D%3D.2-ccb7-5&oh=00_AfDqVpY_lSYmJbnJNHc5TLw-C-ZYFObRLPw0xCo672HR9A&oe=65BDBD81&_nc_sid=ee9879" alt="">
-          <div class="close"></div>
-     </div>
+          <aside class="spotlight-card identity-card tilt-card gs-reveal" aria-label="Developer Identity">
+            <img src="assets/portrait-dark.svg" alt="Akshay Gangwar dot-matrix portrait" />
+            <div class="identity-meta">
+              <span>@akshayxt</span>
+              <span>PY · TS · C++</span>
+            </div>
+          </aside>
+        </div>
+      </section>
 
-     <div id="container" class="container">
-          <input type="checkbox" name="" id="check">
-          <div class="card">
-               <div class="sidebar" id="sidebar">
-                    <a class="active" href="https://github.com/akshayxt" target="_blank" rel="noopener noreferrer">Github</a>
-                    <a class="active" href="https://telegram.dog/rax_xt">Telegram</a>
-                    <a class="active" href="https://instagram.com/raxx_xt">Insta</a>
-               </div>
-               <div class="header" onclick="toggle()">
-                    <label for="check" class="checkbtn" id="chkbtn">
-                         <div class="hamburger-menu">
-                              <div class="center"></div>
-                         </div>
-                    </label>
-                    <a href="mailto: akshaygangwar@gmail.com" class="mail">
-                         <i class="far fa-envelope"></i>
-                    </a>
-                    <div class="main">
-                         <div class="image">
-                              <div class="hover">
-                                   <i class="fas fa-camera fa-2x"></i>
-                              </div>
-                         </div>
-                         <h3 class="name">Akshay Gangwar</h3>
-                         <h3 class="sub-name">@Rax_xt</h3>
-                    </div>
-               </div>
-
-               <div class="content">
-                    <div class="left">
-                         <div class="about-container">
-                              <h3 class="title">Aʙᴏᴜᴛ</h3>
-                              <p class="text">~ Tᴇʟᴇɢʀᴀᴍ ʙᴏᴛ ᴅᴇᴠ | Bᴜɢ Bᴏᴜɴᴛɪɴɢ | Wᴇʙ Dᴇᴠᴇʟᴏᴘᴇʀ ~</p>
-                              <p class="text">• Pʏᴛʜᴏɴ | Tᴇʟᴇᴛʜᴏɴ | Pʏʀᴏɢʀᴀᴍ | Hᴛᴍʟ| C | C++ •</p>
-                         </div>
-                         <div class="icons-container">
-                              <a href="https://github.com/Akshayxt" class="icon">
-                                   <i class="fab fa-github"></i>
-                              </a>
-                              <a href="https://telegram.dog/rax_xt" class="icon">
-                                   <i class="fab fa-telegram"></i>
-                              </a>
-                              <a href="https://instagram.com/raxx_xt" class="icon">
-                                   <i class="fab fa-instagram"></i>
-                              </a>
-                         </div>
-                         <div class="buttons-wrap">
-                              <div class="follow-wrap">
-                                   <a href="https://instagram.com/raxx_xt" class="follow">Follow</a>
-                              </div>
-                              <div class="share-wrap">
-                                   <a href="https://github.com/akshayxt" class="share">More</a>
-                              </div>
-                         </div>
-                    </div>
-               </div>
+      <section class="metrics" aria-label="Highlights">
+        <div class="container metrics-grid">
+          <div class="spotlight-card metric-card gs-reveal">
+            <div class="metric-label">Public Repositories</div>
+            <div class="metric-val" id="repo-count">65+</div>
           </div>
-     </div>
-     </div>
-     
-     <script>
-          document.onkeydown = function (e) {
-               if (event.keyCode == 123) {
-                    return false;
-               }
-               if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) {
-                    return false;
-               }
-               if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) {
-                    return false;
-               }
-               if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) {
-                    return false;
-               }
-               if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
-                    return false;
-               }
+          <div class="spotlight-card metric-card gs-reveal">
+            <div class="metric-label">Design Engine</div>
+            <div class="metric-val">UI/UX MAXX</div>
+          </div>
+          <div class="spotlight-card metric-card gs-reveal">
+            <div class="metric-label">Core Stack</div>
+            <div class="metric-val">TS / Python</div>
+          </div>
+          <div class="spotlight-card metric-card gs-reveal">
+            <div class="metric-label">Availability</div>
+            <div class="metric-val" style="color: var(--accent);">Open</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Selected Work</div>
+              <h2 class="section-title">Featured Systems</h2>
+            </div>
+            <a class="btn" href="https://github.com/akshayxt?tab=repositories" target="_blank" rel="noopener noreferrer">
+              All Repositories
+            </a>
+          </div>
+
+          <div class="bento-grid">
+            <article class="spotlight-card project-card tilt-card gs-reveal">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">Web-UI_UX_MAXX</h3>
+                  <span class="tag">Design AI</span>
+                </div>
+                <p class="project-desc" style="margin-top: 12px;">
+                  AI-powered design intelligence toolkit with BM25 + regex hybrid search across UI styles, color palettes, typography pairings, and GSAP motion skeletons.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span data-repo="Web-UI_UX_MAXX">Python · CLI</span>
+                <a class="project-link" href="https://github.com/akshayxt/Web-UI_UX_MAXX" target="_blank" rel="noopener noreferrer">
+                  View Repo <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="spotlight-card project-card tilt-card gs-reveal">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">MassReport</h3>
+                  <span class="tag">Automation</span>
+                </div>
+                <p class="project-desc" style="margin-top: 12px;">
+                  High-concurrency Python automation engine and Telegram bot orchestration engineered for speed and resilient execution.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span data-repo="MassReport">6 ★ · 4 Forks</span>
+                <a class="project-link" href="https://github.com/akshayxt/MassReport" target="_blank" rel="noopener noreferrer">
+                  View Repo <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="spotlight-card project-card tilt-card gs-reveal">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">xtplayer</h3>
+                  <span class="tag">TypeScript</span>
+                </div>
+                <p class="project-desc" style="margin-top: 12px;">
+                  Modern TypeScript media player built with crisp interactive controls, minimal latency, and zero-bloat state architecture.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span data-repo="xtplayer">2 ★ · Frontend</span>
+                <a class="project-link" href="https://github.com/akshayxt/xtplayer" target="_blank" rel="noopener noreferrer">
+                  View Repo <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="spotlight-card project-card tilt-card gs-reveal">
+              <div>
+                <div class="project-head">
+                  <h3 class="project-title">RAXMUSIC</h3>
+                  <span class="tag">Pyrogram</span>
+                </div>
+                <p class="project-desc" style="margin-top: 12px;">
+                  Real-time Python &amp; Pyrogram Telegram voice-chat music streaming bot with low-latency queue orchestration.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span data-repo="RAXMUSIC">2 ★ · 4 Forks</span>
+                <a class="project-link" href="https://github.com/akshayxt/RAXMUSIC" target="_blank" rel="noopener noreferrer">
+                  View Repo <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="telemetry">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Telemetry</div>
+              <h2 class="section-title">Skill &amp; Language Footprint</h2>
+            </div>
+          </div>
+          <div class="radar-grid">
+            <div class="spotlight-card radar-card gs-reveal">
+              <h3>CAPABILITY RADAR</h3>
+              <img src="assets/radar-dark.svg" alt="Skill radar chart" />
+            </div>
+            <div class="spotlight-card radar-card gs-reveal">
+              <h3>LANGUAGE DISTRIBUTION</h3>
+              <img src="assets/radar-langs-dark.svg" alt="Language radar chart" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container footer-inner">
+        <span>Akshay Gangwar — Not here to compete. Here to be remembered.</span>
+        <div class="footer-links">
+          <a href="https://github.com/akshayxt" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/akshay_xt" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="https://instagram.com/raxx_xt" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="mailto:akshaygangwar@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. GSAP staggered reveals
+      if (!reduced && window.gsap) {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.gs-reveal', {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+      }
+
+      // 2. Global cursor glow + per-card spotlight & 3D tilt
+      const glow = document.getElementById('cursor-glow');
+      const cards = document.querySelectorAll('.spotlight-card');
+
+      if (!reduced) {
+        window.addEventListener('mousemove', (e) => {
+          glow.style.opacity = '1';
+          glow.style.left = e.clientX + 'px';
+          glow.style.top = e.clientY + 'px';
+        }, { passive: true });
+
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', x + 'px');
+            card.style.setProperty('--mouse-y', y + 'px');
+
+            if (card.classList.contains('tilt-card')) {
+              const rx = ((y / rect.height) - 0.5) * -5;
+              const ry = ((x / rect.width) - 0.5) * 5;
+              card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            if (card.classList.contains('tilt-card')) {
+              card.style.transform = '';
+            }
+          });
+        });
+
+        // Magnetic buttons
+        document.querySelectorAll('.magnetic').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+            const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+            btn.style.transform = `translate(${dx}px, ${dy}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      // 3. Interactive ambient particle constellation
+      const canvas = document.getElementById('mesh-canvas');
+      if (canvas && !reduced) {
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        const mouse = { x: -9999, y: -9999 };
+        const pts = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35
+        }));
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+
+        let rafId;
+        const draw = () => {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+
+            const mdx = mouse.x - p.x;
+            const mdy = mouse.y - p.y;
+            const mdist = Math.hypot(mdx, mdy);
+            if (mdist < 160) {
+              p.x -= mdx * 0.008;
+              p.y -= mdy * 0.008;
+            }
+
+            ctx.fillStyle = 'rgba(129, 140, 248, 0.35)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let j = i + 1; j < pts.length; j++) {
+              const q = pts[j];
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 130) {
+                ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 130) * 0.14})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
           }
-     </script>
-     <script src="src/app.js"></script>
-     <script src="/src/contact-form.js" id="contactform" error_text="" success_text="" disable_waittime="true" form_worker_url="https://contactform.cfform.workers.dev/"></script>
+          if (!document.hidden) rafId = requestAnimationFrame(draw);
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) draw();
+          else cancelAnimationFrame(rafId);
+        });
+        draw();
+      }
+
+      // 4. Live GitHub telemetry
+      fetch('https://api.github.com/users/akshayxt')
+        .then(r => r.ok ? r.json() : null)
+        .then(u => {
+          if (u && typeof u.public_repos === 'number') {
+            document.getElementById('repo-count').textContent = u.public_repos;
+          }
+        }).catch(() => {});
+
+      fetch('https://api.github.com/users/akshayxt/repos?per_page=100')
+        .then(r => r.ok ? r.json() : null)
+        .then(list => {
+          if (!Array.isArray(list)) return;
+          document.querySelectorAll('[data-repo]').forEach((el) => {
+            const r = list.find(item => item.name.toLowerCase() === el.dataset.repo.toLowerCase());
+            if (r) el.textContent = `${r.stargazers_count} ★ · ${r.forks_count} Forks · ${r.language || 'Code'}`;
+          });
+        }).catch(() => {});
+    });
+  </script>
 </body>
 </html>

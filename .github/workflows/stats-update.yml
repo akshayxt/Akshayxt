@@ -1,0 +1,44 @@
+name: NEXUS Stats Update
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_assets.py"
+      - ".github/workflows/stats-update.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate live GitHub intelligence SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python scripts/generate_assets.py --mode stats
+
+      - name: Commit updated stats SVGs
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add assets/generated/live-stats.svg assets/generated/live-projects.svg
+          if git diff --cached --quiet; then
+            echo "No stats changes to commit"
+          else
+            git commit -m "chore(stats): refresh NEXUS 2090 live intelligence SVGs"
+            git push
+          fi
