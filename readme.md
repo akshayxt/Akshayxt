@@ -28,7 +28,7 @@
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `02` // SYSTEM STATUS
+## `02` SYSTEM STATUS
 
 <div align="center">
   <img src="assets/animations/nexus-terminal.svg" width="92%" alt="NEXUS Operating System Terminal"/>
@@ -36,7 +36,7 @@
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `03` // ABOUT THE ARCHITECT
+## `03` ABOUT THE ARCHITECT
 
 I am **Akshay Gangwar** (`@akshayXT`) — **Founder &amp; CEO &amp; Lead Architect — Team XT**.
 
@@ -46,7 +46,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `04` // NEURAL TECHNOLOGY MATRIX
+## `04` NEURAL TECHNOLOGY MATRIX
 
 | Layer | Verified Stack &amp; Capabilities |
 | :--- | :--- |
@@ -59,7 +59,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `05` // LIVE GITHUB INTELLIGENCE
+## `05` LIVE GITHUB INTELLIGENCE
 
 > *Powered by automated GitHub REST/GraphQL telemetry (`scripts/generate_assets.py` + `stats-update.yml`), refreshed every 6 hours with zero third-party downtime.*
 
@@ -69,7 +69,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `06` // ADVANCED ANALYTICS CENTER (LOWLIGHTER METRICS)
+## `06` ADVANCED ANALYTICS CENTER (LOWLIGHTER METRICS)
 
 > *Deep activity, coding habits, and achievement telemetry generated via `lowlighter/metrics` (`.github/workflows/metrics.yml`), kept distinct from the primary intelligence dashboard above.*
 
@@ -98,7 +98,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `07` // 3D CONTRIBUTION UNIVERSE
+## `07` 3D CONTRIBUTION UNIVERSE
 
 > *Automated 3D contribution graph generated daily by `.github/workflows/contribution-3d.yml` (`yoshi389111/github-profile-3d-contrib` pattern).*
 
@@ -108,7 +108,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `08` // CONTRIBUTION SNAKE (PLATANE/SNK)
+## `08`  CONTRIBUTION SNAKE (PLATANE/SNK)
 
 > *Distinct from the 3D universe above — generated every 12 hours by `.github/workflows/snake.yml` using `Platane/snk@v3` on the `output` branch with NEXUS cyan/violet palette.*
 
@@ -122,13 +122,13 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `09` // ANIMATION LAB
+## `09`  ANIMATION LAB
 
 *Unified visual language combining custom SVG scanlines (`nexus-hero.svg`, `nexus-terminal.svg`, `nexus-divider.svg`), dynamic typing (`DenverCoder1/readme-typing-svg`), and dot-matrix portrait rendering (`scripts/dotify.py`).*
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `10` // LIVE PROJECT INTELLIGENCE
+## `10`  LIVE PROJECT INTELLIGENCE
 
 > *Automatically ranked from real public non-fork repositories via GitHub API (`scripts/generate_assets.py`).*
 
@@ -138,7 +138,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `11` // REAL-TIME INFORMATION SYSTEM
+## `11` REAL-TIME INFORMATION SYSTEM
 
 > *Refresh Disclosure: This telemetry card is regenerated on a 4-hour schedule via `.github/workflows/profile-activity.yml` and reflects the exact UTC &amp; IST timestamp of the last GitHub Actions sync.*
 
@@ -148,7 +148,7 @@ I engineer high-impact software systems that merge **Full Stack Development**, *
 
 <img src="assets/animations/nexus-divider.svg" width="100%" alt="divider"/>
 
-## `12` // CONNECTION NETWORK
+## `12` CONNECTION NETWORK
 
 <div align="center">
 
